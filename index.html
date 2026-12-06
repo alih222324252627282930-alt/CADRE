@@ -4,74 +4,264 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#fff5f8">
-  <title>MIMORA | Handmade Photo Frames</title>
+  <meta name="description" content="ALAQ - Beautiful Handmade 3D Photo Frames">
+
+  <meta name="application-name" content="ALAQ">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <title>ALAQ | Handmade 3D Photo Frames</title>
+
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
-  <header>
-    <h1>MIMORA</h1>
-    <p>Handmade with Love ♡</p>
+  <!-- BRAND HEADER -->
+  <header class="header">
+    <div class="logo">
+      <h1>ALAQ</h1>
+      <p>Make Your Memories Beautiful ♡</p>
+    </div>
+
+    <button class="cart-button" id="cartButton">
+      🛒 Cart <span id="cartCount">0</span>
+    </button>
   </header>
 
-  <nav>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
     <a href="#home">Home</a>
     <a href="#products">Collections</a>
+    <a href="#reviews">Reviews</a>
     <a href="#contact">Contact</a>
   </nav>
 
   <main id="home">
 
+    <!-- HERO SECTION -->
     <section class="hero">
-      <h2>Make Your Memories Special</h2>
-      <p>Beautiful Handmade 3D Photo Frames</p>
-      <a href="#products" class="btn">Explore Collection</a>
+      <p class="tagline">HANDMADE WITH LOVE</p>
+
+      <h2>Every Picture Tells A Beautiful Story</h2>
+
+      <p>
+        Discover beautiful handmade 3D photo frames
+        made specially for your precious memories.
+      </p>
+
+      <a href="#products" class="btn">
+        Explore Collection
+      </a>
     </section>
 
-    <section id="products">
-      <h2>Our Collection</h2>
-      <p>Explore our beautiful handmade creations.</p>
+    <!-- COLLECTIONS -->
+    <section id="products" class="section">
+
+      <h2>Our Collections ♡</h2>
+
+      <p>Choose your favourite handmade creation.</p>
 
       <div class="products">
 
-        <div class="product">
-          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600" alt="Romantic Frame">
+        <article class="product">
+          <img
+            src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600"
+            alt="Romantic 3D Frame">
+
           <h3>Romantic 3D Frame</h3>
-          <p>Rs. 1,500</p>
-          <a class="btn" href="#contact">Order Now</a>
-        </div>
 
-        <div class="product">
-          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600" alt="Memory Frame">
+          <p class="price">Rs. 1,500</p>
+
+          <button class="btn add-cart"
+            data-name="Romantic 3D Frame"
+            data-price="1500">
+            Add to Cart
+          </button>
+        </article>
+
+        <article class="product">
+          <img
+            src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600"
+            alt="Memory Photo Frame">
+
           <h3>Memory Photo Frame</h3>
-          <p>Rs. 1,200</p>
-          <a class="btn" href="#contact">Order Now</a>
-        </div>
 
-        <div class="product">
-          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600" alt="Luxury Frame">
+          <p class="price">Rs. 1,200</p>
+
+          <button class="btn add-cart"
+            data-name="Memory Photo Frame"
+            data-price="1200">
+            Add to Cart
+          </button>
+        </article>
+
+        <article class="product">
+          <img
+            src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600"
+            alt="Luxury Handmade Frame">
+
           <h3>Luxury Handmade Frame</h3>
-          <p>Rs. 2,000</p>
-          <a class="btn" href="#contact">Order Now</a>
-        </div>
+
+          <p class="price">Rs. 2,000</p>
+
+          <button class="btn add-cart"
+            data-name="Luxury Handmade Frame"
+            data-price="2000">
+            Add to Cart
+          </button>
+        </article>
 
       </div>
     </section>
 
-    <section id="contact">
-      <h2>Custom Orders</h2>
-      <p>Create a frame that tells your story.</p>
-      <p>Contact us for your custom photo frame.</p>
+    <!-- SHOPPING CART -->
+    <section id="cart" class="section">
+
+      <h2>Your Shopping Cart 🛒</h2>
+
+      <div id="cartItems">
+        <p>Your cart is empty.</p>
+      </div>
+
+      <h3>Total: Rs. <span id="cartTotal">0</span></h3>
+
+      <button class="btn" id="checkoutButton">
+        Proceed to Checkout
+      </button>
+
+    </section>
+
+    <!-- CHECKOUT -->
+    <section id="checkout" class="section">
+
+      <h2>Complete Your Order</h2>
+
+      <form id="orderForm">
+
+        <label for="customerName">Full Name</label>
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Enter your name"
+          required>
+
+        <label for="customerPhone">Phone Number</label>
+        <input
+          type="tel"
+          id="customerPhone"
+          placeholder="03XXXXXXXXX"
+          required>
+
+        <label for="customerCity">City</label>
+        <input
+          type="text"
+          id="customerCity"
+          placeholder="Your city"
+          required>
+
+        <label for="customerAddress">Complete Delivery Address</label>
+        <textarea
+          id="customerAddress"
+          placeholder="House number, street, area"
+          required></textarea>
+
+        <label for="paymentMethod">Payment Method</label>
+
+        <select id="paymentMethod" required>
+          <option value="">Select Payment</option>
+          <option value="JazzCash">JazzCash</option>
+          <option value="Easypaisa">Easypaisa</option>
+        </select>
+
+        <button type="submit" class="btn">
+          Place Order
+        </button>
+
+      </form>
+
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section id="reviews" class="section">
+
+      <h2>Customer Reviews ⭐</h2>
+
+      <p>Share your experience with ALAQ.</p>
+
+      <form id="reviewForm">
+
+        <label for="reviewName">Your Name</label>
+        <input
+          type="text"
+          id="reviewName"
+          placeholder="Enter your name"
+          required>
+
+        <label for="rating">Your Rating</label>
+
+        <select id="rating" required>
+          <option value="">Select Stars</option>
+          <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+          <option value="4">⭐⭐⭐⭐ 4 Stars</option>
+          <option value="3">⭐⭐⭐ 3 Stars</option>
+          <option value="2">⭐⭐ 2 Stars</option>
+          <option value="1">⭐ 1 Star</option>
+        </select>
+
+        <label for="reviewText">Your Feedback</label>
+        <textarea
+          id="reviewText"
+          placeholder="Write your experience..."
+          required></textarea>
+
+        <label for="reviewPhoto">Upload Product Photo</label>
+        <input
+          type="file"
+          id="reviewPhoto"
+          accept="image/*">
+
+        <button type="submit" class="btn">
+          Submit Review
+        </button>
+
+      </form>
+
+      <div id="reviewList"></div>
+
+    </section>
+
+    <!-- CUSTOM ORDERS -->
+    <section id="contact" class="section">
+
+      <h2>Custom Made For You ♡</h2>
+
+      <p>
+        Have a special idea?
+        Let us create a beautiful frame for your memories.
+      </p>
+
+      <p>Pakistan-wide delivery available.</p>
+
     </section>
 
   </main>
 
+  <!-- FOOTER -->
   <footer>
-    <p>© 2026 CADRE</p>
-    <p>Made with Love ♡</p>
+    <h2>ALAQ</h2>
+
+    <p>Handmade 3D Photo Frames</p>
+
+    <p>Make Your Memories Beautiful ♡</p>
+
+    <p>© 2026 ALAQ. All Rights Reserved.</p>
   </footer>
 
   <script src="script.js"></script>
+
 </body>
 </html>
