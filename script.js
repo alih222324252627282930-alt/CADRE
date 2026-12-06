@@ -1,4 +1,4 @@
 
 document.addEventListener("DOMContentLoaded", function() {
-  console.log("Welcome to CADRE HASSAN!");
+  console.log("Welcome to CADRE!");
 });
