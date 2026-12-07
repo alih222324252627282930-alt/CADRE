@@ -1,35 +1,48 @@
 
-function showPage(pageId) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
+// ALAQ Install App Feature
 
-  const selectedPage = document.getElementById(pageId);
+let alaqInstallPrompt;
 
-  if (selectedPage) {
-    selectedPage.classList.add("active");
-    window.scrollTo(0, 0);
-  }
-}
+window.addEventListener("beforeinstallprompt", function(event) {
+    event.preventDefault();
+    alaqInstallPrompt = event;
 
-function uploadContent() {
-  document.getElementById("mediaUpload").click();
-}
+    let installBtn = document.getElementById("alaqInstallBtn");
 
-document.getElementById("mediaUpload").addEventListener("change", function() {
-  const file = this.files[0];
+    if (!installBtn) {
+        installBtn = document.createElement("button");
+        installBtn.id = "alaqInstallBtn";
+        installBtn.innerText = "📲 Install ALAQ";
 
-  if (file) {
-    alert("Your file is selected: " + file.name +
-      ". Upload service will be connected in the next phase.");
-  }
+        installBtn.style.cssText = `
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: #222;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 25px;
+            z-index: 9999;
+            font-size: 14px;
+        `;
+
+        document.body.appendChild(installBtn);
+    }
+
+    installBtn.onclick = async function() {
+        if (!alaqInstallPrompt) return;
+
+        alaqInstallPrompt.prompt();
+
+        await alaqInstallPrompt.userChoice;
+
+        alaqInstallPrompt = null;
+        installBtn.remove();
+    };
 });
 
-function openSearch() {
-  showPage("home");
-  document.querySelector(".search-box input").focus();
-}
-
-function openNotifications() {
-  alert("ALAQ Notifications coming soon!");
-}
+window.addEventListener("appinstalled", function() {
+    const installBtn = document.getElementById("alaqInstallBtn");
+    if (installBtn) installBtn.remove();
+});
