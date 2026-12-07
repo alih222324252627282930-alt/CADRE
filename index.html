@@ -358,25 +358,130 @@
   </div>
 </section>
 
-<!-- OFFLINE GAME -->
+<!-- ALAQ PINK FLOWER GAME -->
 <section id="game" class="page-section">
+
   <div class="section-heading">
-    <h2>ALAQ Play Zone ⭐</h2>
+    <h2>🌸 ALAQ Flower Hunt</h2>
+    <span class="tag">WIN REWARDS</span>
   </div>
+
   <div class="game-card">
-    <div class="game-emoji">⭐</div>
-    <h2>Catch the Stars</h2>
-    <p>A little game for your happy moments.</p>
-    <div class="game-score">Score: <span id="gameScore">0</span></div>
-    <button class="primary-button">Start Game</button>
-    <div class="game-area">
-      <span>✦</span>
-      <span>⭐</span>
-      <span>✧</span>
+
+    <div class="game-emoji">🌸</div>
+    <h2>Find the Golden Flower!</h2>
+
+    <p>
+      Pink flowers are everywhere, but one hidden
+      Golden Flower is waiting for you!
+    </p>
+
+    <div class="flower-reward">
+      <span>🏆</span>
+      <h3>Golden Flower Reward</h3>
+      <p>Find it and unlock 20% OFF on one product!</p>
     </div>
-    <p class="muted small">Offline game mode will be activated in the game coding step.</p>
+
+    <div class="game-score">
+      Score: <span id="gameScore">0</span>
+    </div>
+
+    <div class="game-timer">
+      Time: <span id="gameTimer">30</span> seconds
+    </div>
+
+    <div class="game-area" id="flowerGameArea">
+      <p>Press Start to begin your flower hunt!</p>
+    </div>
+
+    <button class="primary-button full-button" id="startFlowerGame">
+      🌸 Start Flower Hunt
+    </button>
+
+    <div id="gameResult" class="game-result"></div>
+
+    <div class="sound-controls">
+      <button id="gameSoundToggle" class="secondary-button">
+        🔊 Sound ON
+      </button>
+    </div>
+
+    <p class="muted small">
+      Find the hidden Golden Flower before time runs out.
+      Each eligible account can claim the game reward once.
+    </p>
+
   </div>
+
+  <div class="upload-panel">
+    <h3>🌸 My Flower Rewards</h3>
+    <p>My Golden Flowers: <strong id="goldenFlowerBalance">0</strong></p>
+    <p>Shopping Value: <strong id="flowerRewardValue">Rs. 0</strong></p>
+    <p id="flowerRewardStatus">Your rewards will appear here.</p>
+  </div>
+
 </section>
+
+<!-- ALAQ SHAYARI REWARDS -->
+<section id="shayari" class="page-section">
+
+  <div class="section-heading">
+    <h2>🌷 ALAQ Shayari Club</h2>
+    <span class="tag">SPECIAL REWARDS</span>
+  </div>
+
+  <div class="game-card">
+
+    <div class="game-emoji">🌸</div>
+
+    <h2>Share Your Beautiful Shayari</h2>
+
+    <p>
+      Write and share your original poetry with
+      the ALAQ community.
+    </p>
+
+    <div class="flower-reward">
+      <h3>🏆 100 Golden Flowers</h3>
+      <p>100 Golden Flowers = Rs. 500 shopping credit.</p>
+      <p>Use your eligible reward towards your first shopping order.</p>
+    </div>
+
+    <input
+      type="text"
+      id="shayariTitle"
+      placeholder="Shayari title"
+    >
+
+    <textarea
+      id="shayariText"
+      placeholder="Write your original shayari here..."
+      rows="6"
+    ></textarea>
+
+    <button
+      class="primary-button full-button"
+      id="submitShayari"
+    >
+      🌸 Submit My Shayari
+    </button>
+
+    <p id="shayariMessage" class="muted small"></p>
+
+    <div class="upload-panel">
+      <h3>My Shayari Rewards</h3>
+      <p>Golden Flowers: <strong id="shayariFlowerBalance">0</strong></p>
+      <p>Shopping Credit: <strong id="shayariCredit">Rs. 0</strong></p>
+      <p class="muted small">
+        Rewards are credited after originality review and approval.
+        One eligible reward per account.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
 
 <!-- PROFILE -->
 <section id="profile" class="page-section">
