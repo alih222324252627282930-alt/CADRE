@@ -577,7 +577,135 @@ document.addEventListener("DOMContentLoaded", () => {
         instruction.textContent = "Game over! Your score: " + score;
         notify("Great game! Your score: " + score);
       }, 20000);
-    });
+  
+  // ---------- ALAQ ACCOUNT DEMO ----------
+
+  const accountArea = document.getElementById("accountArea");
+  const accountForm = document.getElementById("accountForm");
+  const accountTitle = document.getElementById("accountTitle");
+  const accountName = document.getElementById("accountName");
+  const accountEmail = document.getElementById("accountEmail");
+  const accountPassword = document.getElementById("accountPassword");
+  const accountSubmit = document.getElementById("accountSubmit");
+  const accountMessage = document.getElementById("accountMessage");
+
+  let accountMode = "signup";
+
+  function showAccountForm(mode) {
+    accountMode = mode;
+    accountForm.style.display = "block";
+    accountTitle.textContent =
+      mode === "signup" ? "Create Your ALAQ Account" : "Sign In to ALAQ";
+
+    accountName.style.display = mode === "signup" ? "block" : "none";
+    accountSubmit.textContent =
+      mode === "signup" ? "Create Account" : "Sign In";
+
+    accountMessage.textContent = "";
+  }
+
+  function updateAccountDisplay() {
+    const user = JSON.parse(localStorage.getItem("alaq_demo_user") || "null");
+
+    if (!user) {
+      accountArea.innerHTML = `
+        <button class="primary-button" id="showSignup">Create Account</button>
+        <button class="secondary-button" id="showLogin">Sign In</button>
+      `;
+      return;
+    }
+
+    accountArea.innerHTML = `
+      <h3>Welcome, ${escapeHTML(user.name)}! 💗</h3>
+      <p>${escapeHTML(user.email)}</p>
+      <button class="secondary-button" id="accountLogout">Logout</button>
+    `;
+  }
+
+  document.getElementById("showSignup")?.addEventListener("click", () => {
+    showAccountForm("signup");
+  });
+
+  document.getElementById("showLogin")?.addEventListener("click", () => {
+    showAccountForm("login");
+  });
+
+  document.getElementById("accountCancel")?.addEventListener("click", () => {
+    accountForm.style.display = "none";
+  });
+
+  accountSubmit?.addEventListener("click", () => {
+    const name = accountName.value.trim();
+    const email = accountEmail.value.trim().toLowerCase();
+    const password = accountPassword.value;
+
+    if (!email || !password || (accountMode === "signup" && !name)) {
+      accountMessage.textContent = "Please complete all required fields.";
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      accountMessage.textContent = "Enter a valid email address.";
+      return;
+    }
+
+    if (password.length < 6) {
+      accountMessage.textContent = "Password must be at least 6 characters.";
+      return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("alaq_demo_users") || "[]");
+
+    if (accountMode === "signup") {
+      if (users.some(user => user.email === email)) {
+        accountMessage.textContent = "This email is already registered.";
+        return;
+      }
+
+      // Demo only: never use this password storage in a real app.
+      users.push({ name, email, password });
+      localStorage.setItem("alaq_demo_users", JSON.stringify(users));
+
+      localStorage.setItem("alaq_demo_user", JSON.stringify({ name, email }));
+      accountMessage.textContent = "Account created successfully!";
+    } else {
+      const user = users.find(
+        item => item.email === email && item.password === password
+      );
+
+      if (!user) {
+        accountMessage.textContent = "Incorrect email or password.";
+        return;
+      }
+
+      localStorage.setItem(
+        "alaq_demo_user",
+        JSON.stringify({ name: user.name, email: user.email })
+      );
+
+      accountMessage.textContent = "Login successful!";
+    }
+
+    accountPassword.value = "";
+    updateAccountDisplay();
+
+    setTimeout(() => {
+      accountForm.style.display = "none";
+      notify("Welcome to ALAQ!");
+    }, 700);
+  });
+
+  accountArea?.addEventListener("click", event => {
+    if (event.target.id === "accountLogout") {
+      localStorage.removeItem("alaq_demo_user");
+      updateAccountDisplay();
+      notify("You have logged out.");
+    }
+  });
+
+  updateAccountDisplay();
+ 
+ });
   }
 
   // ---------- NAVIGATION ACTIVE STATE ----------
