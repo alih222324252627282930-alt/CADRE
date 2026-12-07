@@ -419,6 +419,40 @@
   </div>
 </section>
 
+<section id="checkout" class="page-section">
+  <div class="section-heading">
+    <h2>Complete Your Order</h2>
+  </div>
+
+  <div class="upload-panel">
+    <h3>Delivery Information</h3>
+
+    <input id="orderName" type="text" placeholder="Full name">
+    <input id="orderPhone" type="tel" placeholder="Mobile number">
+    <input id="orderCity" type="text" placeholder="City">
+    <textarea id="orderAddress" placeholder="Complete home delivery address"></textarea>
+
+    <h3>Payment Method</h3>
+    <p>Advance payment through Easypaisa.</p>
+
+    <label class="upload-label">
+      <input id="orderPaymentScreenshot" type="file" accept="image/*">
+      Upload Payment Screenshot
+    </label>
+
+    <button id="placeOrderButton" class="primary-button full-button">
+      Place Order
+    </button>
+
+    <p id="orderMessage" class="muted small"></p>
+  </div>
+
+  <div class="upload-panel">
+    <h3>My Orders</h3>
+    <div id="myOrdersList">Your orders will appear here.</div>
+  </div>
+</section>
+
 </main>
 
 <!-- BOTTOM NAVIGATION -->
