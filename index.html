@@ -4,100 +4,418 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <title>ALAQ - Social Marketplace</title>
+  <meta name="theme-color" content="#fce7ef">
+  <meta name="description" content="ALAQ - Shop, Share and Connect">
+  <title>ALAQ | Shop & Connect</title>
+
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-  <header class="top-header">
-    <h2>ALAQ</h2>
-    <div class="header-icons">
-      <button onclick="openSearch()">⌕</button>
-      <button onclick="openNotifications()">♡</button>
+<header class="topbar">
+  <a href="#home" class="logo">ALAQ<span>.</span></a>
+  <div class="header-actions">
+    <button class="icon-btn" aria-label="Search">⌕</button>
+    <a href="#inbox" class="icon-btn" aria-label="Inbox">♡</a>
+    <a href="#profile" class="profile-circle">A</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME / MARKETPLACE -->
+<section id="home" class="page-section">
+  <div class="welcome">
+    <div>
+      <p class="muted">WELCOME TO ALAQ</p>
+      <h1>Discover something <span>lovely.</span></h1>
+      <p>Shop, share and enjoy together.</p>
     </div>
-  </header>
+    <div class="welcome-icon">✿</div>
+  </div>
 
-  <main>
+  <div class="search-box">
+    <span>⌕</span>
+    <input type="search" placeholder="Search products, shops...">
+    <button>Search</button>
+  </div>
 
-    <section id="home" class="page active">
+  <div class="section-heading">
+    <h2>Categories</h2>
+    <a href="#categories">See all</a>
+  </div>
 
-      <div class="welcome">
-        <h2>Welcome to ALAQ</h2>
-        <p>Discover something beautiful.</p>
-      </div>
+  <div class="categories" id="categories">
+    <a href="#products" class="category"><span>👗</span> Fashion</a>
+    <a href="#products" class="category"><span>💄</span> Beauty</a>
+    <a href="#products" class="category"><span>🏠</span> Home</a>
+    <a href="#products" class="category"><span>🎁</span> Gifts</a>
+    <a href="#products" class="category"><span>✨</span> Others</a>
+  </div>
 
-      <div class="search-box">
-        <input type="search" placeholder="Search products...">
-      </div>
+  <div class="promo-banner">
+    <div>
+      <p>YOUR HAPPY SHOPPING PLACE</p>
+      <h2>Find your<br>little happiness.</h2>
+      <a href="#products" class="light-button">Explore now</a>
+    </div>
+    <div class="promo-art">🛍️</div>
+  </div>
 
-      <h3>Categories</h3>
+  <div class="section-heading" id="products">
+    <h2>Explore Products</h2>
+    <a href="#products">View all</a>
+  </div>
 
-      <div class="categories">
-        <button>Fashion</button>
-        <button>Beauty</button>
-        <button>Home</button>
-        <button>Gifts</button>
-        <button>More</button>
-      </div>
-
-      <h3>Featured Products</h3>
-
-      <div id="products" class="product-grid">
-        <div class="empty-products">
-          <p>✨</p>
-          <h3>Coming Soon</h3>
-          <p>Beautiful products will appear here.</p>
+  <div class="product-grid">
+    <article class="product-card">
+      <div class="product-image">👜</div>
+      <div class="product-info">
+        <span class="tag">NEW</span>
+        <h3>Beautiful Handbag</h3>
+        <p class="price">Rs. 1,500</p>
+        <div class="product-actions">
+          <button>Add to Cart</button>
+          <button aria-label="Wishlist">♡</button>
         </div>
+        <button class="friend-button">♡ Talk with Friend</button>
       </div>
+    </article>
 
-    </section>
-
-    <section id="videos" class="page">
-      <h2>ALAQ Videos</h2>
-      <p>Watch products and discover new trends.</p>
-      <div class="empty-box">No videos yet.</div>
-    </section>
-
-    <section id="upload" class="page">
-      <h2>Create on ALAQ</h2>
-      <p>Share your products with the world.</p>
-      <button class="main-button" onclick="uploadContent()">
-        + Upload Photo or Video
-      </button>
-      <input type="file" id="mediaUpload" accept="image/*,video/*" hidden>
-    </section>
-
-    <section id="inbox" class="page">
-      <h2>Inbox</h2>
-      <div class="empty-box">Your messages will appear here.</div>
-    </section>
-
-    <section id="account" class="page">
-      <h2>My Account</h2>
-      <div class="account-options">
-        <button>My Profile</button>
-        <button>My Orders</button>
-        <button>My Wishlist</button>
-        <button>My Business</button>
-        <button>ALKU AI Manager</button>
-        <button>ALAQ Game</button>
-        <button>Settings</button>
+    <article class="product-card">
+      <div class="product-image">🎀</div>
+      <div class="product-info">
+        <span class="tag">POPULAR</span>
+        <h3>Cute Gift Set</h3>
+        <p class="price">Rs. 950</p>
+        <div class="product-actions">
+          <button>Add to Cart</button>
+          <button aria-label="Wishlist">♡</button>
+        </div>
+        <button class="friend-button">♡ Talk with Friend</button>
       </div>
-    </section>
+    </article>
 
-  </main>
+    <article class="product-card">
+      <div class="product-image">🕯️</div>
+      <div class="product-info">
+        <span class="tag">FEATURED</span>
+        <h3>Decorative Candle</h3>
+        <p class="price">Rs. 700</p>
+        <div class="product-actions">
+          <button>Add to Cart</button>
+          <button aria-label="Wishlist">♡</button>
+        </div>
+        <button class="friend-button">♡ Talk with Friend</button>
+      </div>
+    </article>
 
-  <nav class="bottom-nav">
-    <button onclick="showPage('home')">⌂<small>Home</small></button>
-    <button onclick="showPage('videos')">▷<small>Videos</small></button>
-    <button onclick="showPage('upload')">＋<small>Upload</small></button>
-    <button onclick="showPage('inbox')">✉<small>Inbox</small></button>
-    <button onclick="showPage('account')">♙<small>Account</small></button>
-  </nav>
+    <article class="product-card">
+      <div class="product-image">🖼️</div>
+      <div class="product-info">
+        <span class="tag">NEW</span>
+        <h3>Photo Frame</h3>
+        <p class="price">Rs. 1,200</p>
+        <div class="product-actions">
+          <button>Add to Cart</button>
+          <button aria-label="Wishlist">♡</button>
+        </div>
+        <button class="friend-button">♡ Talk with Friend</button>
+      </div>
+    </article>
+  </div>
+</section>
 
-  <script src="script.js"></script>
+<!-- VIDEO FEED -->
+<section id="feed" class="page-section">
+  <div class="section-heading">
+    <h2>ALAQ Feed</h2>
+    <button class="primary-button">＋ Upload</button>
+  </div>
 
+  <div class="feed-card">
+    <div class="feed-placeholder">
+      <div class="feed-symbol">▶</div>
+      <h2>Your next discovery starts here.</h2>
+      <p>Product videos and creative ideas</p>
+    </div>
+    <div class="feed-caption">
+      <strong>@alaq_community</strong>
+      <p>Welcome to the ALAQ video community ✨</p>
+    </div>
+    <div class="feed-actions">
+      <button>♡ Like</button>
+      <button>◯ Comment</button>
+      <button>↗ Share</button>
+    </div>
+  </div>
+
+  <div class="upload-panel">
+    <h3>Create your video</h3>
+    <p>Upload product photos or videos.</p>
+    <label class="upload-label">
+      ＋ Choose Photo / Video
+      <input type="file" accept="image/*,video/*" multiple>
+    </label>
+    <button class="secondary-button">Open Camera</button>
+    <p class="muted small">Camera filters and publishing will be connected in a later step.</p>
+  </div>
+</section>
+
+<!-- INBOX -->
+<section id="inbox" class="page-section">
+  <div class="section-heading">
+    <h2>Inbox</h2>
+    <button class="primary-button">＋ New Chat</button>
+  </div>
+
+  <div class="chat-search">
+    <input type="search" placeholder="Search conversations">
+  </div>
+
+  <div class="chat-item">
+    <div class="chat-avatar">S</div>
+    <div class="chat-details">
+      <h3>Sarah</h3>
+      <p>Hey! I like this product.</p>
+    </div>
+    <span class="chat-time">Now</span>
+  </div>
+
+  <div class="chat-item">
+    <div class="chat-avatar pink-avatar">A</div>
+    <div class="chat-details">
+      <h3>Shopping Friends</h3>
+      <p>Group conversation</p>
+    </div>
+    <span class="chat-time">Group</span>
+  </div>
+
+  <div class="chat-item">
+    <div class="chat-avatar grey-avatar">M</div>
+    <div class="chat-details">
+      <h3>Maryam</h3>
+      <p>Voice message</p>
+    </div>
+    <span class="chat-time">Yesterday</span>
+  </div>
+
+  <div class="upload-panel">
+    <h3>Group Shopping</h3>
+    <p>Create a group with up to 5 participants initially and shop together.</p>
+    <button class="primary-button">＋ Create Shopping Group</button>
+    <button class="secondary-button">🎙 Start Voice Room</button>
+  </div>
+
+  <div class="upload-panel">
+    <h3>Send a message</h3>
+    <textarea placeholder="Write your message..."></textarea>
+    <div class="chat-tools">
+      <label class="secondary-button">
+        📷 Photo / Video
+        <input type="file" accept="image/*,video/*" hidden>
+      </label>
+      <button class="secondary-button">🎤 Voice</button>
+      <button class="primary-button">Send ➤</button>
+    </div>
+  </div>
+</section>
+
+<!-- WISHLIST -->
+<section id="wishlist" class="page-section">
+  <div class="section-heading">
+    <h2>My Wishlist ♡</h2>
+  </div>
+  <div class="empty-state">
+    <span>♡</span>
+    <h3>Your favourite things</h3>
+    <p>Products you save will appear here.</p>
+    <a href="#home" class="primary-button">Explore Products</a>
+  </div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="page-section">
+  <div class="section-heading">
+    <h2>My Shopping Cart</h2>
+  </div>
+  <div class="empty-state">
+    <span>🛍️</span>
+    <h3>Your cart is waiting</h3>
+    <p>Add your favourite products to get started.</p>
+    <a href="#home" class="primary-button">Start Shopping</a>
+  </div>
+  <div class="upload-panel">
+    <h3>Payment Method</h3>
+    <p>Advance payment through Easypaisa.</p>
+    <button class="primary-button">Continue to Payment</button>
+    <label class="upload-label">
+      Upload Payment Screenshot
+      <input type="file" accept="image/*">
+    </label>
+  </div>
+</section>
+
+<!-- BUSINESS ACCOUNT -->
+<section id="business" class="page-section">
+  <div class="section-heading">
+    <h2>Business Center</h2>
+  </div>
+
+  <div class="promo-banner business-banner">
+    <div>
+      <p>GROW YOUR BUSINESS</p>
+      <h2>Your shop,<br>your journey.</h2>
+      <button class="light-button">Create Business Account</button>
+    </div>
+    <div class="promo-art">🏪</div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="dashboard-card"><span>📦</span><h3>My Products</h3><p>Manage listings</p></div>
+    <div class="dashboard-card"><span>🛒</span><h3>My Orders</h3><p>Manage orders</p></div>
+    <div class="dashboard-card"><span>📊</span><h3>My Sales</h3><p>Business overview</p></div>
+    <div class="dashboard-card"><span>⚙️</span><h3>Shop Settings</h3><p>Manage your shop</p></div>
+  </div>
+
+  <div class="upload-panel">
+    <h3>Launch a New Product</h3>
+    <input type="text" placeholder="Product name">
+    <textarea placeholder="Product description"></textarea>
+    <input type="number" placeholder="Product price (PKR)">
+    <label class="upload-label">
+      ＋ Add Product Photos / Videos
+      <input type="file" accept="image/*,video/*" multiple>
+    </label>
+    <button class="primary-button full-button">Publish Product</button>
+  </div>
+</section>
+
+<!-- OWNER ADMIN -->
+<section id="owner" class="page-section">
+  <div class="section-heading">
+    <h2>ALAQ Owner Panel</h2>
+    <span class="tag">PRIVATE</span>
+  </div>
+  <div class="owner-notice">
+    <span>🔐</span>
+    <div>
+      <h3>Owner Access Only</h3>
+      <p>Protected administration area.</p>
+    </div>
+  </div>
+  <div class="dashboard-grid">
+    <div class="dashboard-card"><span>👥</span><h3>Customers</h3><p>Manage users</p></div>
+    <div class="dashboard-card"><span>🏪</span><h3>Sellers</h3><p>Manage businesses</p></div>
+    <div class="dashboard-card"><span>📦</span><h3>Products</h3><p>Review listings</p></div>
+    <div class="dashboard-card"><span>💳</span><h3>Payments</h3><p>Verify transactions</p></div>
+    <div class="dashboard-card"><span>📋</span><h3>Orders</h3><p>Manage orders</p></div>
+    <div class="dashboard-card"><span>⚠️</span><h3>Complaints</h3><p>Customer support</p></div>
+  </div>
+  <div class="upload-panel">
+    <h3>Payment Verification</h3>
+    <p>Pending Easypaisa payment screenshots will appear here after backend integration.</p>
+  </div>
+</section>
+
+<!-- ALKU AI -->
+<section id="alku" class="page-section">
+  <div class="ai-header">
+    <div class="ai-avatar">✦</div>
+    <h1>Meet ALKU</h1>
+    <p>Your friendly ALAQ AI Manager</p>
+    <span class="online-dot">● Ready to help</span>
+  </div>
+
+  <div class="ai-message">
+    <strong>ALKU</strong>
+    <p>Hello! I'm ALKU. I can help you understand products, shopping and ALAQ services.</p>
+  </div>
+
+  <div class="ai-suggestions">
+    <button>Find a product</button>
+    <button>How to order?</button>
+    <button>Payment help</button>
+    <button>Make a complaint</button>
+  </div>
+
+  <div class="upload-panel">
+    <textarea placeholder="Ask ALKU anything..."></textarea>
+    <button class="primary-button full-button">Send Message ➤</button>
+  </div>
+
+  <div class="upload-panel">
+    <h3>Customer Complaint</h3>
+    <input type="text" placeholder="Your name">
+    <input type="text" placeholder="Order number (if available)">
+    <textarea placeholder="Describe your complaint..."></textarea>
+    <button class="primary-button full-button">Submit Complaint</button>
+    <p class="muted small">Complaint storage and AI responses require backend integration.</p>
+  </div>
+</section>
+
+<!-- OFFLINE GAME -->
+<section id="game" class="page-section">
+  <div class="section-heading">
+    <h2>ALAQ Play Zone ⭐</h2>
+  </div>
+  <div class="game-card">
+    <div class="game-emoji">⭐</div>
+    <h2>Catch the Stars</h2>
+    <p>A little game for your happy moments.</p>
+    <div class="game-score">Score: <span id="gameScore">0</span></div>
+    <button class="primary-button">Start Game</button>
+    <div class="game-area">
+      <span>✦</span>
+      <span>⭐</span>
+      <span>✧</span>
+    </div>
+    <p class="muted small">Offline game mode will be activated in the game coding step.</p>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page-section">
+  <div class="section-heading">
+    <h2>My Profile</h2>
+  </div>
+  <div class="profile-panel">
+    <div class="profile-avatar">A</div>
+    <h2>Welcome to ALAQ</h2>
+    <p class="muted">Your shopping and social profile</p>
+    <button class="primary-button">Create Account / Sign In</button>
+  </div>
+  <div class="settings-list">
+    <a href="#business">My Business Account <span>›</span></a>
+    <a href="#wishlist">My Wishlist <span>›</span></a>
+    <a href="#cart">My Orders & Cart <span>›</span></a>
+    <a href="#owner">Owner Access <span>›</span></a>
+    <a href="#alku">ALKU AI Manager <span>›</span></a>
+    <a href="#game">Play Zone <span>›</span></a>
+  </div>
+</section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <a href="#home"><span>⌂</span><small>Home</small></a>
+  <a href="#feed"><span>▷</span><small>Feed</small></a>
+  <a href="#business"><span>＋</span><small>Business</small></a>
+  <a href="#inbox"><span>♡</span><small>Inbox</small></a>
+  <a href="#profile"><span>○</span><small>Profile</small></a>
+</nav>
+
+<footer>
+  <a href="#home" class="logo">ALAQ<span>.</span></a>
+  <p>Shop • Share • Connect</p>
+  <small>© 2026 ALAQ. All rights reserved.</small>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
