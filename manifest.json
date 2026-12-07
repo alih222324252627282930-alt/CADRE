@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "ALAQ - Shop & Connect",
+  "short_name": "ALAQ",
+  "description": "ALAQ Shopping and Social App",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fce7ef",
+  "theme_color": "#fce7ef",
+  "icons": [
+    {
+      "src": "./alaq-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
