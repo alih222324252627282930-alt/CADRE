@@ -714,6 +714,97 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $$(".bottom-nav a").forEach(link => {
       link.style.fontWeight = link.getAttribute("href") === current ? "800" : "400";
+
+  // ---------- ALAQ CHECKOUT & ORDERS ----------
+
+  const orderButton = document.getElementById("placeOrderButton");
+  const orderMessage = document.getElementById("orderMessage");
+  const myOrdersList = document.getElementById("myOrdersList");
+
+  let alaqOrders = JSON.parse(localStorage.getItem("alaq_orders") || "[]");
+
+  function displayOrders() {
+    if (!myOrdersList) return;
+
+    if (alaqOrders.length === 0) {
+      myOrdersList.textContent = "No orders placed yet.";
+      return;
+    }
+
+    myOrdersList.innerHTML = alaqOrders.map(order => `
+      <div style="padding:12px;margin:10px 0;background:#fce7ef;border-radius:12px;">
+        <strong>Order #${escapeHTML(order.id)}</strong>
+        <p>${escapeHTML(order.name)}</p>
+        <p>${escapeHTML(order.city)}</p>
+        <p>Items: ${order.items}</p>
+        <p>Status: ${escapeHTML(order.status)}</p>
+        <p>${escapeHTML(order.date)}</p>
+      </div>
+    `).join("");
+  }
+
+  orderButton?.addEventListener("click", () => {
+    if (cart.length === 0) {
+      orderMessage.textContent = "Your cart is empty. Add products first.";
+      return;
+    }
+
+    const name = document.getElementById("orderName").value.trim();
+    const phone = document.getElementById("orderPhone").value.trim();
+    const city = document.getElementById("orderCity").value.trim();
+    const address = document.getElementById("orderAddress").value.trim();
+    const screenshot = document.getElementById("orderPaymentScreenshot");
+
+    if (!name || !phone || !city || !address) {
+      orderMessage.textContent = "Please complete all delivery details.";
+      return;
+    }
+
+    if (!/^[0-9+\-\s]{10,16}$/.test(phone)) {
+      orderMessage.textContent = "Please enter a valid mobile number.";
+      return;
+    }
+
+    if (!screenshot.files.length) {
+      orderMessage.textContent = "Please select your payment screenshot.";
+      return;
+    }
+
+    const order = {
+      id: Date.now().toString().slice(-8),
+      name,
+      phone,
+      city,
+      address,
+      items: cart.length,
+      status: "Pending payment verification",
+      date: new Date().toLocaleString()
+    };
+
+    alaqOrders.push(order);
+
+    localStorage.setItem("alaq_orders", JSON.stringify(alaqOrders));
+
+    cart = [];
+    localStorage.setItem("alaq_cart", JSON.stringify(cart));
+
+    renderCart();
+    displayOrders();
+
+    orderMessage.textContent =
+      "Your demo order has been saved on this device!";
+
+    notify("ALAQ order saved successfully!");
+
+    document.getElementById("orderName").value = "";
+    document.getElementById("orderPhone").value = "";
+    document.getElementById("orderCity").value = "";
+    document.getElementById("orderAddress").value = "";
+    screenshot.value = "";
+  });
+
+  displayOrders();
+
     });
   }
 
