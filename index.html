@@ -4,168 +4,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff5f8">
-  <meta name="description" content="ALAQ Handmade 3D Photo Frames">
-  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <title>ALAQ - Social Marketplace</title>
   <link rel="stylesheet" href="style.css">
-  <title>ALAQ Shopping</title>
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="logo">
-      <h1>ALAQ</h1>
-      <p>Make Your Memories Beautiful ♡</p>
+  <header class="top-header">
+    <h2>ALAQ</h2>
+    <div class="header-icons">
+      <button onclick="openSearch()">⌕</button>
+      <button onclick="openNotifications()">♡</button>
     </div>
-    <button class="cart-button" onclick="showPage('cart')">
-      🛒 Cart <span id="cartCount">0</span>
-    </button>
   </header>
 
-  <!-- HOME PAGE -->
-  <section id="home">
+  <main>
 
-    <div class="hero">
-      <p class="tagline">WELCOME TO ALAQ</p>
-      <h2>Beautiful Memories, Beautiful Frames ♡</h2>
-      <p>Discover our handmade 3D photo frames.</p>
-    </div>
+    <section id="home" class="page active">
 
-    <div class="section">
-      <h2>Our Collections ♡</h2>
-      <p>Explore our beautiful creations.</p>
-
-      <div class="products">
-
-        <article class="product">
-          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600" alt="Romantic Frame">
-          <h3>Romantic 3D Frame</h3>
-          <p class="price">Rs. 1,500</p>
-          <button class="btn add-cart" data-name="Romantic 3D Frame" data-price="1500">
-            Add to Cart
-          </button>
-        </article>
-
-        <article class="product">
-          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600" alt="Memory Frame">
-          <h3>Memory Photo Frame</h3>
-          <p class="price">Rs. 1,200</p>
-          <button class="btn add-cart" data-name="Memory Photo Frame" data-price="1200">
-            Add to Cart
-          </button>
-        </article>
-
-        <article class="product">
-          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600" alt="Luxury Frame">
-          <h3>Luxury 3D Frame</h3>
-          <p class="price">Rs. 2,000</p>
-          <button class="btn add-cart" data-name="Luxury 3D Frame" data-price="2000">
-            Add to Cart
-          </button>
-        </article>
-
+      <div class="welcome">
+        <h2>Welcome to ALAQ</h2>
+        <p>Discover something beautiful.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- SEARCH PAGE -->
-  <section id="search" class="section" style="display:none">
-    <h2>Search Products 🔍</h2>
-    <input
-      type="search"
-      id="searchInput"
-      placeholder="Search your favourite frame...">
+      <div class="search-box">
+        <input type="search" placeholder="Search products...">
+      </div>
 
-    <div id="searchResults" class="products">
-      <p>Search for your favourite product.</p>
-    </div>
-  </section>
+      <h3>Categories</h3>
 
-  <!-- CART PAGE -->
-  <section id="cart" class="section" style="display:none">
-    <h2>My Shopping Cart 🛒</h2>
+      <div class="categories">
+        <button>Fashion</button>
+        <button>Beauty</button>
+        <button>Home</button>
+        <button>Gifts</button>
+        <button>More</button>
+      </div>
 
-    <div id="cartItems">
-      <p>Your cart is empty.</p>
-    </div>
+      <h3>Featured Products</h3>
 
-    <h3>Total: Rs. <span id="cartTotal">0</span></h3>
+      <div id="products" class="product-grid">
+        <div class="empty-products">
+          <p>✨</p>
+          <h3>Coming Soon</h3>
+          <p>Beautiful products will appear here.</p>
+        </div>
+      </div>
 
-    <button class="btn" id="checkoutButton">
-      Proceed to Checkout
-    </button>
-  </section>
+    </section>
 
-  <!-- WISHLIST PAGE -->
-  <section id="wishlist" class="section" style="display:none">
-    <h2>My Wishlist ♡</h2>
-    <p>Your favourite products will appear here.</p>
-    <div id="wishlistItems" class="products"></div>
-  </section>
+    <section id="videos" class="page">
+      <h2>ALAQ Videos</h2>
+      <p>Watch products and discover new trends.</p>
+      <div class="empty-box">No videos yet.</div>
+    </section>
 
-  <!-- ACCOUNT PAGE -->
-  <section id="account" class="section" style="display:none">
-    <h2>My ALAQ Account</h2>
-    <p>Welcome to your personal shopping account.</p>
-
-    <div class="product">
-      <h3>Customer Account</h3>
-      <p>Sign in with Google to manage your orders and profile.</p>
-      <button class="btn" id="loginButton">
-        Sign in with Google
+    <section id="upload" class="page">
+      <h2>Create on ALAQ</h2>
+      <p>Share your products with the world.</p>
+      <button class="main-button" onclick="uploadContent()">
+        + Upload Photo or Video
       </button>
-    </div>
+      <input type="file" id="mediaUpload" accept="image/*,video/*" hidden>
+    </section>
 
-    <h3 style="margin-top:25px">My Orders</h3>
-    <p>Your order history will appear here.</p>
+    <section id="inbox" class="page">
+      <h2>Inbox</h2>
+      <div class="empty-box">Your messages will appear here.</div>
+    </section>
 
-    <h3 style="margin-top:20px">My Reviews</h3>
-    <p>Your product reviews will appear here.</p>
-  </section>
+    <section id="account" class="page">
+      <h2>My Account</h2>
+      <div class="account-options">
+        <button>My Profile</button>
+        <button>My Orders</button>
+        <button>My Wishlist</button>
+        <button>My Business</button>
+        <button>ALKU AI Manager</button>
+        <button>ALAQ Game</button>
+        <button>Settings</button>
+      </div>
+    </section>
 
-  <!-- BOTTOM NAVIGATION -->
+  </main>
+
   <nav class="bottom-nav">
-
-    <a href="#home" data-page="home" class="active">
-      <div>⌂</div>
-      Home
-    </a>
-
-    <a href="#search" data-page="search">
-      <div>⌕</div>
-      Search
-    </a>
-
-    <a href="#cart" data-page="cart">
-      <div>🛒</div>
-      Cart
-    </a>
-
-    <a href="#wishlist" data-page="wishlist">
-      <div>♡</div>
-      Wishlist
-    </a>
-
-    <a href="#account" data-page="account">
-      <div>♙</div>
-      Account
-    </a>
-
+    <button onclick="showPage('home')">⌂<small>Home</small></button>
+    <button onclick="showPage('videos')">▷<small>Videos</small></button>
+    <button onclick="showPage('upload')">＋<small>Upload</small></button>
+    <button onclick="showPage('inbox')">✉<small>Inbox</small></button>
+    <button onclick="showPage('account')">♙<small>Account</small></button>
   </nav>
 
   <script src="script.js"></script>
-
-  <!-- PWA SERVICE WORKER -->
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-          .catch(error => console.error(error));
-      });
-    }
-  </script>
 
 </body>
 </html>
