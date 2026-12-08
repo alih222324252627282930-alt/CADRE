@@ -1,27 +1,71 @@
 
-<!DOCTYPE html>
-<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#fce7ef">
   <meta name="description" content="ALAQ - Shop, Share and Connect">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ALAQ">
+
   <title>ALAQ | Shop & Connect</title>
 
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
   <link rel="stylesheet" href="style.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    .logo {
+      font-weight: 900 !important;
+      font-size: 30px;
+      letter-spacing: -1.5px;
+      color: #e60073;
+    }
+
+    .logo span {
+      font-weight: 900;
+      color: #ff1688;
+    }
+
+    #installApp {
+      display: none;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 18px;
+      background: #e60073;
+      color: white;
+      font-weight: 900;
+      cursor: pointer;
+    }
+  </style>
 </head>
+
 
 <body>
 
+
 <header class="topbar">
   <a href="#home" class="logo">ALAQ<span>.</span></a>
+
   <div class="header-actions">
+
     <button class="icon-btn" aria-label="Search">⌕</button>
+
     <a href="#inbox" class="icon-btn" aria-label="Inbox">♡</a>
+
     <a href="#profile" class="profile-circle">A</a>
+
+    <button id="installApp">
+      ⬇ INSTALL
+    </button>
+
   </div>
 </header>
 
@@ -576,5 +620,85 @@
 </footer>
 
 <script src="script.js"></script>
+
+<script src="script.js"></script>
+
+<script>
+let deferredPrompt;
+
+const installButton = document.getElementById("installApp");
+
+const isIOS =
+  /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+const isStandalone =
+  window.matchMedia("(display-mode: standalone)").matches ||
+  window.navigator.standalone === true;
+
+// Android installation
+window.addEventListener("beforeinstallprompt", (event) => {
+
+  event.preventDefault();
+
+  deferredPrompt = event;
+
+  if (!isStandalone) {
+    installButton.style.display = "block";
+  }
+
+});
+
+// iPhone installation instructions
+if (isIOS && !isStandalone) {
+  installButton.style.display = "block";
+}
+
+installButton.addEventListener("click", async () => {
+
+  if (deferredPrompt) {
+
+    deferredPrompt.prompt();
+
+    const result = await deferredPrompt.userChoice;
+
+    if (result.outcome === "accepted") {
+      installButton.style.display = "none";
+    }
+
+    deferredPrompt = null;
+
+  } else if (isIOS) {
+
+    alert(
+      "ALAQ install karne ke liye Safari mein Share button dabayein, phir Add to Home Screen select karein."
+    );
+
+  } else {
+
+    alert(
+      "Chrome menu open karein aur Install App ya Add to Home Screen select karein."
+    );
+
+  }
+
+});
+
+// Register service worker
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", () => {
+
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("ALAQ App Ready"))
+      .catch(error => console.log("Service Worker Error:", error));
+
+  });
+
+}
+</script>
+
+</body>
+</html>
+
 </body>
 </html>
