@@ -1,0 +1,16 @@
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD023OZh6M4lcPCKJWmv0wc7U6pZfzYiUc",
+  authDomain: "alaq-9ac70.firebaseapp.com",
+  projectId: "alaq-9ac70",
+  storageBucket: "alaq-9ac70.firebasestorage.app",
+  messagingSenderId: "548317700515",
+  appId: "1:548317700515:web:3482577c94d5117dc43a16",
+  measurementId: "G-2W2PK2X7XR"
+};
+
+const app = initializeApp(firebaseConfig);
+
+export { app };
