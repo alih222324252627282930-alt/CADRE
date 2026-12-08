@@ -975,3 +975,108 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =================================
+   ALAQ INSTALLABLE APP DESIGN
+   BOLD LOGO + PINK INSTALL BUTTON
+================================= */
+
+/* BOLD ALAQ BRAND LOGO */
+.logo {
+  font-size: 29px !important;
+  font-weight: 900 !important;
+  letter-spacing: -1.8px;
+  color: #e60073 !important;
+  text-shadow: 0 1px 1px rgba(230, 0, 115, 0.12);
+}
+
+.logo span {
+  color: #ff1688 !important;
+  font-weight: 900 !important;
+}
+
+/* INSTALL BUTTON */
+#installApp {
+  display: none;
+  background: linear-gradient(135deg, #ff1688, #e60073);
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  box-shadow: 0 4px 12px rgba(230, 0, 115, 0.22);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+#installApp:active {
+  transform: scale(0.95);
+}
+
+/* HEADER MOBILE RESPONSIVE */
+.topbar {
+  gap: 8px;
+}
+
+.header-actions {
+  gap: 9px;
+}
+
+/* PINK BUTTON THEME */
+.primary-button {
+  background: linear-gradient(135deg, #ff1688, #e60073);
+  color: white;
+  font-weight: 800;
+}
+
+.product-actions button:first-child {
+  background: #e60073;
+}
+
+/* ACTIVE NAVIGATION */
+.bottom-nav a:focus,
+.bottom-nav a:active {
+  color: #e60073;
+}
+
+/* FOOTER BRAND */
+footer .logo {
+  color: #e60073 !important;
+}
+
+/* SMALL MOBILE SCREENS */
+@media (max-width: 380px) {
+  .logo {
+    font-size: 24px !important;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  #installApp {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .icon-btn {
+    width: 33px;
+    height: 33px;
+  }
+}
+
+/* INSTALLED APP FULL SCREEN */
+@media (display-mode: standalone) {
+  #installApp {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 85px;
+  }
+}
+
+
