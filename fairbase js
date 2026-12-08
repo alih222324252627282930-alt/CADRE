@@ -1,30 +1,65 @@
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { auth, db } from "./firebase.js";
+import {
+  collection, doc, getDoc, setDoc,
+  updateDoc, runTransaction, serverTimestamp,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+function currentUser() {
+  if (!auth.currentUser) throw new Error("Login required.");
+  return auth.currentUser;
+}
 
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+export async function createShoppingGroup(name) {
+  const user = currentUser();
 
-import { getStorage } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+  const groupRef = doc(collection(db, "shoppingGroups"));
 
-import { getDatabase } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+  await setDoc(groupRef, {
+    name: name.trim(),
+    ownerId: user.uid,
+    participants: [user.uid],
+    maxParticipants: 5,
+    createdAt: serverTimestamp()
+  });
 
-const firebaseConfig = {
-  apiKey: "AIzaSyD023OZh6M4lcPCKJWmv0wc7U6pZfzYiUc",
-  authDomain: "alaq-9ac70.firebaseapp.com",
-  databaseURL: "https://alaq-9ac70-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "alaq-9ac70",
-  storageBucket: "alaq-9ac70.firebasestorage.app",
-  messagingSenderId: "548317700515",
-  appId: "1:548317700515:web:3482577c94d5117dc43a16",
-  measurementId: "G-2W2PK2X7XR"
-};
+  return groupRef.id;
+}
 
-const app = initializeApp(firebaseConfig);
+export async function joinShoppingGroup(groupId) {
+  const user = currentUser();
+  const groupRef = doc(db, "shoppingGroups", groupId);
 
-const auth = getAuth(app);
-const db = getFirestore(app);
-const storage = getStorage(app);
-const rtdb = getDatabase(app);
+  await runTransaction(db, async transaction => {
+    const snapshot = await transaction.get(groupRef);
 
-export { app, auth, db, storage, rtdb };
+    if (!snapshot.exists()) throw new Error("Group not found.");
+
+    const data = snapshot.data();
+    const members = data.participants || [];
+
+    if (members.includes(user.uid)) return;
+
+    if (members.length >= 5) {
+      throw new Error("Group is full.");
+    }
+
+    transaction.update(groupRef, {
+      participants: [...members, user.uid]
+    });
+  });
+
+  return true;
+}
+
+export function listenShoppingGroup(groupId, callback) {
+  return onSnapshot(
+    doc(db, "shoppingGroups", groupId),
+    snapshot => {
+      callback(snapshot.exists()
+        ? { id: snapshot.id, ...snapshot.data() }
+        : null);
+    }
+  );
+}
