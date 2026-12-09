@@ -1079,4 +1079,16 @@ footer .logo {
   }
 }
 
+#installApp {
+  display: none;
+  background: #e60073;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
 
