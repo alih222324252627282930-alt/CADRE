@@ -1,50 +1,22 @@
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#fce7ef">
-  <meta name="description" content="ALAQ - Shop, Share and Connect">
+<meta name="theme-color" content="#ec168c">
+<meta name="description" content="ALAQ - Shop, Share and Connect manufacture by  Ali Hassan M.shafi">
 
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="ALAQ">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ALAQ">
 
-  <title>ALAQ | Shop & Connect</title>
+<title>ALAQ | Shop & Connect</title>
 
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./alaq-icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
-  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-    .logo {
-      font-weight: 900 !important;
-      font-size: 30px;
-      letter-spacing: -1.5px;
-      color: #e60073;
-    }
-
-    .logo span {
-      font-weight: 900;
-      color: #ff1688;
-    }
-
-    #installApp {
-      display: none;
-      border: none;
-      border-radius: 25px;
-      padding: 12px 18px;
-      background: #e60073;
-      color: white;
-      font-weight: 900;
-      cursor: pointer;
-    }
-  </style>
 </head>
 
 
@@ -52,6 +24,9 @@
 
 
 <header class="topbar">
+<button id="installApp" type="button">
+  ⬇ INSTALL APP
+</button>
   <a href="#home" class="logo">ALAQ<span>.</span></a>
 
   <div class="header-actions">
@@ -62,9 +37,10 @@
 
     <a href="#profile" class="profile-circle">A</a>
 
-    <button id="installApp">
-      ⬇ INSTALL
-    </button>
+
+<button id="installApp" type="button" style="display:none;">
+  ⬇ INSTALL ALAQ
+</button>
 
   </div>
 </header>
@@ -621,79 +597,113 @@
 
 <script type="module" src="./script.js"></script>
 
+
+<script type="module" src="./script.js"></script>
+
 <script>
-let deferredPrompt;
+let deferredPrompt = null;
 
 const installButton = document.getElementById("installApp");
 
 const isIOS =
-  /iphone|ipad|ipod/i.test(navigator.userAgent);
+  /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-const isStandalone =
-  window.matchMedia("(display-mode: standalone)").matches ||
-  window.navigator.standalone === true;
-
-// Android installation
-window.addEventListener("beforeinstallprompt", (event) => {
-
-  event.preventDefault();
-
-  deferredPrompt = event;
-
-  if (!isStandalone) {
-    installButton.style.display = "block";
-  }
-
-});
-
-// iPhone installation instructions
-if (isIOS && !isStandalone) {
-  installButton.style.display = "block";
+function isAppInstalled() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    navigator.standalone === true
+  );
 }
 
-installButton.addEventListener("click", async () => {
+function showInstallButton() {
+  if (installButton && !isAppInstalled()) {
+    installButton.style.display = "inline-block";
+  }
+}
 
-  if (deferredPrompt) {
+function hideInstallButton() {
+  if (installButton) {
+    installButton.style.display = "none";
+  }
+}
 
-    deferredPrompt.prompt();
+// Android / Chrome installation
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredPrompt = event;
+  showInstallButton();
+});
 
-    const result = await deferredPrompt.userChoice;
+// iPhone installation
+if (isIOS && !isAppInstalled()) {
+  showInstallButton();
+}
 
-    if (result.outcome === "accepted") {
-      installButton.style.display = "none";
+// Install button click
+if (installButton) {
+  installButton.addEventListener("click", async () => {
+
+    if (isAppInstalled()) {
+      hideInstallButton();
+      return;
     }
 
-    deferredPrompt = null;
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
 
-  } else if (isIOS) {
+      const choice = await deferredPrompt.userChoice;
 
-    alert(
-      "ALAQ install karne ke liye Safari mein Share button dabayein, phir Add to Home Screen select karein."
-    );
+      if (choice.outcome === "accepted") {
+        hideInstallButton();
+      }
 
-  } else {
+      deferredPrompt = null;
+      return;
+    }
 
-    alert(
-      "Chrome menu open karein aur Install App ya Add to Home Screen select karein."
-    );
+    if (isIOS) {
+      alert(
+        "ALAQ install karne ke liye Safari mein Share button dabayein, phir Add to Home Screen select karein."
+      );
+    } else {
+      alert(
+        "Chrome ke 3 dots menu par click karein aur Install App ya Add to Home Screen select karein."
+      );
+    }
+  });
+}
 
-  }
-
+// App installed successfully
+window.addEventListener("appinstalled", () => {
+  hideInstallButton();
+  deferredPrompt = null;
 });
 
-// Register service worker
+// Register Service Worker
 if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      await navigator.serviceWorker.register("./service-worker.js", {
+        scope: "./"
+      });
 
-  window.addEventListener("load", () => {
-
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("ALAQ App Ready"))
-      .catch(error => console.log("Service Worker Error:", error));
-
+      console.log("ALAQ Service Worker Registered Successfully");
+    } catch (error) {
+      console.error("ALAQ Service Worker Error:", error);
+    }
   });
+}
 
+// Hide button if already installed
+if (isAppInstalled()) {
+  hideInstallButton();
 }
 </script>
+
+</body>
+</html>
+
 
 </body>
 </html>
