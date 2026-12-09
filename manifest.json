@@ -1,14 +1,14 @@
 
 {
   "id": "./",
-  "name": "ALAQ - Shop, Share and Connect",
+  "name": "ALAQ",
   "short_name": "ALAQ",
   "description": "ALAQ Mobile Application",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fff5f8",
+  "background_color": "#ffffff",
   "theme_color": "#ec168c",
   "icons": [
     {
