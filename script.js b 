@@ -1,0 +1,266 @@
+
+import { auth, db, storage } from "./firebase.js";
+
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  ref,
+  push,
+  set,
+  get,
+  child
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+import {
+  ref as storageRef,
+  uploadBytes,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+
+const $ = (id) => document.getElementById(id);
+
+let currentUser = null;
+let isSignup = false;
+
+const accountForm = $("accountForm");
+const accountMessage = $("accountMessage");
+const accountTitle = $("accountTitle");
+const accountName = $("accountName");
+const accountEmail = $("accountEmail");
+const accountPassword = $("accountPassword");
+const accountSubmit = $("accountSubmit");
+const accountCancel = $("accountCancel");
+
+function showMessage(element, message, success = false) {
+  if (!element) return;
+  element.textContent = message;
+  element.style.color = success ? "green" : "red";
+}
+
+function openAccount(mode) {
+  isSignup = mode === "signup";
+
+  if (accountTitle) {
+    accountTitle.textContent = isSignup ? "Create Account" : "Login";
+  }
+
+  if (accountName) {
+    accountName.style.display = isSignup ? "" : "none";
+  }
+
+  if (accountSubmit) {
+    accountSubmit.textContent = isSignup ? "Sign Up" : "Login";
+  }
+
+  if ($("accountArea")) {
+    $("accountArea").style.display = "block";
+  }
+
+  showMessage(accountMessage, "");
+}
+
+$("showSignup")?.addEventListener("click", () => openAccount("signup"));
+$("showLogin")?.addEventListener("click", () => openAccount("login"));
+
+accountCancel?.addEventListener("click", () => {
+  if ($("accountArea")) $("accountArea").style.display = "none";
+});
+
+accountForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const name = accountName?.value.trim() || "";
+  const email = accountEmail?.value.trim() || "";
+  const password = accountPassword?.value || "";
+
+  if (!email || !password) {
+    showMessage(accountMessage, "Email aur password enter karo.");
+    return;
+  }
+
+  if (isSignup && !name) {
+    showMessage(accountMessage, "Apna naam enter karo.");
+    return;
+  }
+
+  if (accountSubmit) accountSubmit.disabled = true;
+
+  try {
+    if (isSignup) {
+      const result = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      await set(ref(db, "users/" + result.user.uid), {
+        name,
+        email,
+        createdAt: Date.now()
+      });
+
+      showMessage(accountMessage, "Account successfully created!", true);
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      showMessage(accountMessage, "Login successful!", true);
+    }
+
+    accountForm.reset();
+  } catch (error) {
+    showMessage(accountMessage, error.message);
+  } finally {
+    if (accountSubmit) accountSubmit.disabled = false;
+  }
+});
+
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+
+  if (user) {
+    const userRef = ref(db, "users/" + user.uid);
+    const snapshot = await get(userRef);
+
+    const name = snapshot.exists()
+      ? snapshot.val().name
+      : user.email;
+
+    if ($("accountArea")) $("accountArea").style.display = "none";
+
+    const profileName = $("profileName");
+    if (profileName) profileName.textContent = name;
+
+    loadMyOrders();
+  }
+});
+
+async function uploadPaymentScreenshot(file, userId) {
+  if (!file) return "";
+
+  const fileRef = storageRef(
+    storage,
+    `payment-screenshots/${userId}/${Date.now()}-${file.name}`
+  );
+
+  await uploadBytes(fileRef, file);
+  return await getDownloadURL(fileRef);
+}
+
+const placeOrderButton = $("placeOrderButton");
+
+placeOrderButton?.addEventListener("click", async () => {
+  const orderMessage = $("orderMessage");
+
+  if (!currentUser) {
+    showMessage(orderMessage, "Order place karne ke liye pehle login karo.");
+    return;
+  }
+
+  const name = $("orderName")?.value.trim() || "";
+  const phone = $("orderPhone")?.value.trim() || "";
+  const city = $("orderCity")?.value.trim() || "";
+  const address = $("orderAddress")?.value.trim() || "";
+  const screenshot = $("orderPaymentScreenshot")?.files?.[0] || null;
+
+  if (!name || !phone || !city || !address) {
+    showMessage(orderMessage, "Please tamam order details fill karo.");
+    return;
+  }
+
+  placeOrderButton.disabled = true;
+
+  try {
+    let screenshotURL = "";
+
+    if (screenshot) {
+      screenshotURL = await uploadPaymentScreenshot(
+        screenshot,
+        currentUser.uid
+      );
+    }
+
+    const orderRef = push(ref(db, "orders"));
+
+    await set(orderRef, {
+      userId: currentUser.uid,
+      customerName: name,
+      phone,
+      city,
+      address,
+      paymentScreenshot: screenshotURL,
+      status: "Pending",
+      createdAt: Date.now()
+    });
+
+    showMessage(orderMessage, "Your order has been submitted!", true);
+
+    $("orderName").value = "";
+    $("orderPhone").value = "";
+    $("orderCity").value = "";
+    $("orderAddress").value = "";
+    if ($("orderPaymentScreenshot")) {
+      $("orderPaymentScreenshot").value = "";
+    }
+
+    loadMyOrders();
+  } catch (error) {
+    showMessage(orderMessage, error.message);
+  } finally {
+    placeOrderButton.disabled = false;
+  }
+});
+
+async function loadMyOrders() {
+  const list = $("myOrdersList");
+
+  if (!list || !currentUser) return;
+
+  list.textContent = "Loading orders...";
+
+  try {
+    const snapshot = await get(child(ref(db), "orders"));
+
+    list.innerHTML = "";
+
+    if (!snapshot.exists()) {
+      list.textContent = "No orders found.";
+      return;
+    }
+
+    let found = false;
+
+    snapshot.forEach((item) => {
+      const order = item.val();
+
+      if (order.userId !== currentUser.uid) return;
+
+      found = true;
+
+      const card = document.createElement("div");
+      const heading = document.createElement("strong");
+      const details = document.createElement("p");
+
+      heading.textContent = "Order: " + item.key;
+      details.textContent =
+        `${order.customerName} | ${order.city} | Status: ${order.status}`;
+
+      card.append(heading, details);
+      list.appendChild(card);
+    });
+
+    if (!found) list.textContent = "No orders found.";
+  } catch (error) {
+    list.textContent = "Orders load nahi ho sake: " + error.message;
+  }
+}
+
+window.ALAQ = {
+  logout: async () => {
+    await signOut(auth);
+  },
+  loadMyOrders
+};
